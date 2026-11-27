@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Додај задача | StudyFlow</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #f7f7fc;
+        color: #292942;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 245px;
+        background: white;
+        border-right: 1px solid #ececf3;
+        padding: 28px 18px;
+        position: fixed;
+        height: 100vh;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: 800;
+        color: #6e6d79;
+        padding: 0 12px;
+        margin-bottom: 42px;
+      }
+
+      .logo span {
+        color: #292942;
+      }
+
+      .menu-title {
+        font-size: 11px;
+        color: #a0a0b2;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 0 12px;
+        margin-bottom: 12px;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 14px;
+        margin-bottom: 5px;
+        border-radius: 10px;
+        color: #77778c;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #f0efff;
+        color: #6e6d79;
+      }
+
+      .main {
+        margin-left: 245px;
+        width: calc(100% - 245px);
+        padding: 40px;
+      }
+
+      .back {
+        display: inline-block;
+        color: #77778c;
+        font-size: 13px;
+        margin-bottom: 23px;
+      }
+
+      .page-title {
+        margin-bottom: 25px;
+      }
+
+      .page-title h1 {
+        font-size: 27px;
+        margin-bottom: 7px;
+      }
+
+      .page-title p {
+        color: #9999aa;
+        font-size: 13px;
+      }
+
+      .form-card {
+        max-width: 760px;
+        background: white;
+        border: 1px solid #eeeef4;
+        border-radius: 17px;
+        padding: 30px;
+      }
+
+      .form-section-title {
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 19px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid #e5e5ef;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        background: white;
+        color: #292942;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #6e6d79;
+      }
+
+      textarea {
+        min-height: 105px;
+        resize: vertical;
+      }
+
+      .hint {
+        font-size: 10px;
+        color: #9999aa;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 27px;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 9px;
+        padding: 12px 20px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .cancel {
+        background: #f2f2f7;
+        color: #77778c;
+      }
+
+      .save {
+        background: #6e6d79;
+        color: white;
+      }
+
+      .save:hover {
+        background: #5149c4;
+      }
+
+      @media (max-width: 750px) {
+        .sidebar {
+          width: 75px;
+          padding: 25px 9px;
+        }
+
+        .logo {
+          font-size: 17px;
+          padding: 0;
+          text-align: center;
+        }
+
+        .logo span,
+        .menu-title,
+        .nav-link span:not(.nav-icon) {
+          display: none;
+        }
+
+        .nav-link {
+          justify-content: center;
+          padding: 13px 5px;
+        }
+
+        .main {
+          margin-left: 75px;
+          width: calc(100% - 75px);
+          padding: 25px 16px;
+        }
+
+        .form-card {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .field.full {
+          grid-column: auto;
+        }
+
+        .buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo">Study<span>Flow</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="subjects.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Мои предмети</span>
+          </a>
+
+          <a href="tasks.html" class="nav-link active">
+            <span class="nav-icon">✓</span>
+            <span>Задачи</span>
+          </a>
+
+          <a href="materials.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Материјали</span>
+          </a>
+
+          <a href="statistics.html" class="nav-link">
+            <span class="nav-icon">▥</span>
+            <span>Статистика</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <a href="tasks.html" class="back">← Назад кон задачите</a>
+
+        <div class="page-title">
+          <h1>Додај нова задача</h1>
+          <p>Внеси ги потребните информации за новата задача.</p>
+        </div>
+
+        <section class="form-card">
+          <h2 class="form-section-title">Информации за задачата</h2>
+
+          <form action="tasks.html" method="get">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="title">Име на задачата *</label>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  placeholder="Пр. Изработка на проект"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="subject">Предмет *</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Избери предмет</option>
+                  <option>Web Programming</option>
+                  <option>Databases</option>
+                  <option>Mathematics</option>
+                  <option>Artificial Intelligence</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="type">Тип на задача *</label>
+                <select id="type" name="type" required>
+                  <option value="">Избери тип</option>
+                  <option>Домашна задача</option>
+                  <option>Проект</option>
+                  <option>Испит</option>
+                  <option>Презентација</option>
+                  <option>Друго</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="deadline">Рок за завршување *</label>
+                <input type="date" id="deadline" name="deadline" required />
+              </div>
+
+              <div class="field">
+                <label for="priority">Приоритет *</label>
+                <select id="priority" name="priority" required>
+                  <option value="">Избери приоритет</option>
+                  <option>Низок</option>
+                  <option>Среден</option>
+                  <option>Висок</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="status">Статус</label>
+                <select id="status" name="status">
+                  <option>Не започната</option>
+                  <option>Во тек</option>
+                  <option>Завршена</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="description">Опис на задачата</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  placeholder="Детален опис на задачата..."
+                ></textarea>
+                <span class="hint"
+                  >Можеш да внесеш дополнителни инструкции и забелешки.</span
+                >
+              </div>
+            </div>
+
+            <div class="buttons">
+              <a href="tasks.html" class="btn cancel">Откажи</a>
+              <button type="submit" class="btn save">Зачувај задача</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

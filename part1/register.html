@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Регистрација | StudyFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #f7f8fc;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        background: white;
+        padding: 22px 8%;
+        border-bottom: 1px solid #eceef5;
+      }
+
+      .logo {
+        color: #635bdb;
+        font-size: 25px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 20px;
+      }
+
+      .register-card {
+        width: 100%;
+        max-width: 510px;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(40, 43, 80, 0.07);
+      }
+
+      .icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        background: #eeedff;
+        color: #635bdb;
+        border-radius: 14px;
+        font-size: 24px;
+        margin-bottom: 22px;
+      }
+
+      h1 {
+        font-size: 29px;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: #85899b;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #e4e6ef;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        background: white;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #635bdb;
+        box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.1);
+      }
+
+      .role-info {
+        padding: 13px 15px;
+        background: #f5f4ff;
+        color: #6d68a9;
+        border-radius: 9px;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .terms {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        color: #777c91;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+      }
+
+      .terms input {
+        width: 15px;
+        height: 15px;
+        margin-top: 2px;
+        accent-color: #635bdb;
+      }
+
+      .submit-button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #635bdb;
+        color: white;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .submit-button:hover {
+        background: #5149c2;
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 23px;
+        color: #85899b;
+        font-size: 12px;
+      }
+
+      .login-link a,
+      .terms a,
+      .back-link {
+        color: #635bdb;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        font-size: 12px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #999daf;
+        font-size: 12px;
+      }
+
+      @media (max-width: 520px) {
+        .register-card {
+          padding: 28px 22px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" class="logo">StudyFlow.</a>
+    </header>
+
+    <main>
+      <section class="register-card">
+        <div class="icon">✦</div>
+
+        <h1>Креирај профил</h1>
+
+        <p class="subtitle">
+          Придружи се на StudyFlow и организирај ги своите предмети, задачи и
+          материјали на едно место.
+        </p>
+
+        <form action="dashboard.html" method="get">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">Име</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="Твоето име"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Презиме</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Твоето презиме"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Е-пошта</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Лозинка</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Минимум 8 карактери"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Потврди лозинка</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Повторно внеси ја лозинката"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="role">Корисничка улога</label>
+
+            <select id="role" name="role" required>
+              <option value="">Избери улога</option>
+              <option value="student">Регистриран корисник</option>
+            </select>
+          </div>
+
+          <div class="role-info">
+            Новите корисници добиваат стандардна корисничка улога.
+            Администраторските привилегии се доделуваат посебно и не се избираат
+            при регистрација.
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" name="terms" required />
+            <span>
+              Се согласувам со
+              <a href="#">условите за користење</a>
+              и политиката за приватност.
+            </span>
+          </label>
+
+          <button type="submit" class="submit-button">Креирај профил →</button>
+        </form>
+
+        <div class="login-link">
+          Веќе имаш профил?
+          <a href="login.html">Најави се</a>
+        </div>
+
+        <a href="index.html" class="back-link">
+          ← Назад кон почетната страница
+        </a>
+      </section>
+    </main>
+
+    <footer>© 2026 StudyFlow. Сите права се задржани.</footer>
+  </body>
+</html>

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow | Организирај го своето учење</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #f7f8fc;
+        color: #20243a;
+      }
+
+      header {
+        width: 100%;
+        padding: 22px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        border-bottom: 1px solid #eceef5;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: 800;
+        color: #6e6d79;
+        letter-spacing: -1px;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #62677d;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      nav a:hover {
+        color: #6e6d79;
+      }
+
+      .nav-button {
+        background: #6e6d79;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 9px;
+      }
+
+      .hero {
+        min-height: 580px;
+        padding: 85px 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 60px;
+      }
+
+      .hero-content {
+        max-width: 570px;
+      }
+
+      .tag {
+        display: inline-block;
+        background: #eeedff;
+        color: #6e6d79;
+        padding: 9px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      h1 {
+        font-size: clamp(38px, 5vw, 62px);
+        line-height: 1.12;
+        letter-spacing: -2.5px;
+        margin-bottom: 22px;
+      }
+
+      h1 span {
+        color: #6e6d79;
+      }
+
+      .hero-content p {
+        color: #777c91;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 32px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .button {
+        display: inline-block;
+        text-decoration: none;
+        padding: 15px 25px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .primary {
+        background: #6e6d79;
+        color: white;
+      }
+
+      .secondary {
+        background: white;
+        color: #6e6d79;
+        border: 1px solid #dedcfb;
+      }
+
+      .hero-visual {
+        width: 440px;
+        min-height: 340px;
+        background: linear-gradient(145deg, #6e6d79, #5149c2);
+        border-radius: 28px;
+        padding: 28px;
+        color: white;
+        box-shadow: 0 25px 60px rgba(99, 91, 219, 0.2);
+      }
+
+      .visual-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .visual-header small {
+        opacity: 0.8;
+      }
+
+      .progress-card {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 20px;
+        border-radius: 17px;
+        margin-bottom: 15px;
+      }
+
+      .progress-card h3 {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      .progress-card p {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      .progress-bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        margin-top: 15px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        width: 75%;
+        height: 100%;
+        background: white;
+        border-radius: 10px;
+      }
+
+      .mini-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .mini-stat {
+        background: rgba(255, 255, 255, 0.14);
+        padding: 18px;
+        border-radius: 15px;
+      }
+
+      .mini-stat strong {
+        display: block;
+        font-size: 25px;
+        margin-bottom: 5px;
+      }
+
+      .mini-stat small {
+        opacity: 0.8;
+      }
+
+      .features {
+        padding: 65px 8%;
+        background: white;
+        text-align: center;
+      }
+
+      .section-label {
+        color: #6e6d79;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+
+      .features h2 {
+        font-size: 34px;
+        margin: 15px 0 12px;
+      }
+
+      .section-description {
+        color: #85899b;
+        font-size: 14px;
+        margin-bottom: 40px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        text-align: left;
+      }
+
+      .feature {
+        padding: 28px;
+        border: 1px solid #eceef5;
+        border-radius: 16px;
+        background: #ffffff;
+      }
+
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        background: #eeedff;
+        border-radius: 13px;
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+
+      .feature h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+      }
+
+      .feature p {
+        color: #85899b;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      footer {
+        padding: 25px 8%;
+        text-align: center;
+        color: #85899b;
+        font-size: 12px;
+      }
+
+      @media (max-width: 850px) {
+        .hero {
+          flex-direction: column;
+          align-items: flex-start;
+          padding-top: 60px;
+        }
+
+        .hero-visual {
+          width: 100%;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 18px 5%;
+        }
+
+        nav {
+          gap: 12px;
+        }
+
+        nav a {
+          font-size: 12px;
+        }
+
+        nav a:first-child {
+          display: none;
+        }
+
+        .hero {
+          padding: 55px 6%;
+        }
+
+        .features {
+          padding: 55px 6%;
+        }
+
+        .features h2 {
+          font-size: 27px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">StudyFlow.</div>
+
+      <nav>
+        <a href="index.html">Почетна</a>
+        <a href="#features">Функционалности</a>
+        <a href="login.html">Најава</a>
+        <a href="register.html" class="nav-button">Регистрирај се</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="tag">ТВОЈОТ ДИГИТАЛЕН УЧЕНИЧКИ АСИСТЕНТ</span>
+
+          <h1>
+            Организирај го учењето.
+            <span>Постигни повеќе.</span>
+          </h1>
+
+          <p>
+            StudyFlow е веб-апликација која им помага на студентите да ги
+            организираат своите предмети, задачи, рокови и материјали на едно
+            место. Следи го својот напредок и направи го учењето поефикасно.
+          </p>
+
+          <div class="actions">
+            <a href="register.html" class="button primary">
+              Започни бесплатно →
+            </a>
+
+            <a href="login.html" class="button secondary"> Најави се </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-header">
+            <strong>Мој напредок</strong>
+            <small>Неделен преглед</small>
+          </div>
+
+          <div class="progress-card">
+            <h3>Вкупен напредок</h3>
+            <p>Продолжи со своите цели!</p>
+
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+
+            <p style="margin-top: 10px">75% завршени активности</p>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong>6</strong>
+              <small>Активни предмети</small>
+            </div>
+
+            <div class="mini-stat">
+              <strong>12</strong>
+              <small>Завршени задачи</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <span class="section-label">ШТО НУДИ STUDYFLOW?</span>
+
+        <h2>Сè што ти е потребно за учење</h2>
+
+        <p class="section-description">
+          Едноставна организација на сите твои академски обврски.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">📚</div>
+            <h3>Организација на предмети</h3>
+            <p>
+              Додавај предмети, чувај информации и организирај ги сите академски
+              обврски на едно место.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">✓</div>
+            <h3>Задачи и рокови</h3>
+            <p>
+              Креирај задачи, поставувај рокови и следи кои активности се
+              завршени, а кои сè уште те очекуваат.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Следење на напредок</h3>
+            <p>
+              Анализирај го својот напредок преку статистики и графички прикази
+              на завршените активности.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 StudyFlow. Сите права се задржани.</footer>
+  </body>
+</html>

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | StudyFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #f7f7fc;
+        color: #292942;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* SIDEBAR */
+
+      .sidebar {
+        width: 245px;
+        background: white;
+        border-right: 1px solid #ececf3;
+        padding: 28px 18px;
+        position: fixed;
+        height: 100vh;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: 800;
+        color: #6e6d79;
+        padding: 0 12px;
+        margin-bottom: 42px;
+      }
+
+      .logo span {
+        color: #292942;
+      }
+
+      .menu-title {
+        font-size: 11px;
+        color: #a0a0b2;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 0 12px;
+        margin-bottom: 12px;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 14px;
+        margin-bottom: 5px;
+        border-radius: 10px;
+        color: #77778c;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: #f0efff;
+        color: #6e6d79;
+      }
+
+      .nav-icon {
+        font-size: 18px;
+        width: 22px;
+        text-align: center;
+      }
+
+      .profile {
+        position: absolute;
+        bottom: 25px;
+        left: 18px;
+        right: 18px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 13px 8px;
+        border-top: 1px solid #eeeef4;
+      }
+
+      .avatar {
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        background: #e9e7ff;
+        color: #6e6d79;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+      }
+
+      .profile-info strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .profile-info small {
+        color: #9999aa;
+        font-size: 11px;
+      }
+
+      /* MAIN */
+
+      .main {
+        margin-left: 245px;
+        width: calc(100% - 245px);
+        padding: 35px 42px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        gap: 20px;
+      }
+
+      .topbar h1 {
+        font-size: 27px;
+        font-weight: 800;
+      }
+
+      .topbar p {
+        color: #9999aa;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+
+      .admin-label {
+        background: #f0efff;
+        color: #6e6d79;
+        padding: 9px 15px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* WELCOME */
+
+      .welcome {
+        background: linear-gradient(115deg, #6e6d79, #6e6d79);
+        border-radius: 18px;
+        padding: 27px 30px;
+        color: white;
+        margin-bottom: 27px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .welcome h2 {
+        font-size: 21px;
+        margin-bottom: 8px;
+      }
+
+      .welcome p {
+        font-size: 13px;
+        opacity: 0.85;
+        line-height: 1.6;
+      }
+
+      .welcome-icon {
+        font-size: 52px;
+        opacity: 0.9;
+      }
+
+      /* STATISTICS */
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 17px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        border: 1px solid #eeeef4;
+        border-radius: 14px;
+        padding: 21px;
+      }
+
+      .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .stat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+      }
+
+      .purple {
+        background: #f0efff;
+      }
+      .green {
+        background: #e9f8f0;
+      }
+      .orange {
+        background: #fff2e6;
+      }
+      .blue {
+        background: #eaf3ff;
+      }
+
+      .stat-card h3 {
+        font-size: 27px;
+        margin-bottom: 4px;
+      }
+
+      .stat-card p {
+        font-size: 12px;
+        color: #9999aa;
+      }
+
+      /* CONTENT GRID */
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 22px;
+        margin-bottom: 25px;
+      }
+
+      .panel {
+        background: white;
+        border: 1px solid #eeeef4;
+        border-radius: 15px;
+        padding: 23px;
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        gap: 10px;
+      }
+
+      .panel-header h3 {
+        font-size: 16px;
+      }
+
+      .panel-header a {
+        color: #6e6d79;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* USERS TABLE */
+
+      .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 490px;
+      }
+
+      th {
+        text-align: left;
+        font-size: 11px;
+        color: #9999aa;
+        font-weight: 700;
+        padding: 12px 9px;
+        border-bottom: 1px solid #eeeef4;
+      }
+
+      td {
+        padding: 15px 9px;
+        border-bottom: 1px solid #f2f2f6;
+        font-size: 12px;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .user-cell {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 700;
+      }
+
+      .user-avatar {
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        background: #f0efff;
+        color: #6e6d79;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 11px;
+      }
+
+      .status {
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        display: inline-block;
+      }
+
+      .active-status {
+        background: #e9f8f0;
+        color: #23965d;
+      }
+
+      .pending-status {
+        background: #fff2e6;
+        color: #d88732;
+      }
+
+      .role {
+        color: #77778c;
+      }
+
+      .action {
+        color: #6e6d79;
+        font-weight: 700;
+        font-size: 11px;
+      }
+
+      /* ACTIVITY */
+
+      .activity-item {
+        display: flex;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f1f1f6;
+      }
+
+      .activity-item:last-child {
+        border-bottom: none;
+      }
+
+      .activity-icon {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        background: #f0efff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .activity-text strong {
+        font-size: 12px;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .activity-text p {
+        color: #9999aa;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      /* MANAGEMENT */
+
+      .management {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+        margin-bottom: 25px;
+      }
+
+      .management-card {
+        background: white;
+        border: 1px solid #eeeef4;
+        border-radius: 14px;
+        padding: 21px;
+      }
+
+      .management-card .icon {
+        font-size: 25px;
+        margin-bottom: 13px;
+      }
+
+      .management-card h3 {
+        font-size: 15px;
+        margin-bottom: 7px;
+      }
+
+      .management-card p {
+        color: #9999aa;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .management-card a {
+        color: #6e6d79;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* FOOTER */
+
+      footer {
+        text-align: center;
+        color: #aaaabb;
+        font-size: 11px;
+        padding: 20px 0 5px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1100px) {
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 750px) {
+        .sidebar {
+          width: 75px;
+          padding: 25px 9px;
+        }
+
+        .logo {
+          font-size: 17px;
+          padding: 0;
+          text-align: center;
+        }
+
+        .logo span,
+        .menu-title,
+        .nav-link span:not(.nav-icon),
+        .profile-info {
+          display: none;
+        }
+
+        .nav-link {
+          justify-content: center;
+          padding: 13px 5px;
+        }
+
+        .profile {
+          left: 8px;
+          right: 8px;
+          justify-content: center;
+        }
+
+        .main {
+          margin-left: 75px;
+          width: calc(100% - 75px);
+          padding: 25px 17px;
+        }
+
+        .topbar h1 {
+          font-size: 22px;
+        }
+
+        .welcome {
+          padding: 22px;
+        }
+
+        .welcome-icon {
+          font-size: 36px;
+        }
+
+        .management {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+
+        .stat-card {
+          padding: 14px;
+        }
+
+        .stat-card h3 {
+          font-size: 22px;
+        }
+
+        .topbar {
+          align-items: flex-start;
+        }
+
+        .admin-label {
+          font-size: 10px;
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">Study<span>Flow</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="subjects.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Мои предмети</span>
+          </a>
+
+          <a href="tasks.html" class="nav-link">
+            <span class="nav-icon">✓</span>
+            <span>Задачи</span>
+          </a>
+
+          <a href="materials.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Материјали</span>
+          </a>
+
+          <a href="statistics.html" class="nav-link">
+            <span class="nav-icon">▥</span>
+            <span>Статистика</span>
+          </a>
+        </nav>
+
+        <div class="menu-title" style="margin-top: 30px">ADMINISTRATION</div>
+
+        <a href="admin.html" class="nav-link active">
+          <span class="nav-icon">⚙</span>
+          <span>Admin Panel</span>
+        </a>
+
+        <div class="profile">
+          <div class="avatar">MK</div>
+          <div class="profile-info">
+            <strong>Марко Крстев</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Admin Panel ⚙</h1>
+            <p>Управување со StudyFlow платформата</p>
+          </div>
+
+          <div class="admin-label">ADMINISTRATOR</div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+          <div>
+            <h2>Добредојде, администраторе!</h2>
+            <p>
+              Од оваа контролна табла можеш да ги следиш корисниците, предметите
+              и активностите во StudyFlow.
+            </p>
+          </div>
+
+          <div class="welcome-icon">🛡️</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon purple">👥</div>
+            </div>
+            <h3>248</h3>
+            <p>Вкупно корисници</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon green">📚</div>
+            </div>
+            <h3>86</h3>
+            <p>Вкупно предмети</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon orange">✓</div>
+            </div>
+            <h3>1,420</h3>
+            <p>Креирани задачи</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon blue">📈</div>
+            </div>
+            <h3>78%</h3>
+            <p>Просечен напредок</p>
+          </div>
+        </section>
+
+        <!-- USERS AND ACTIVITY -->
+        <section class="content-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Последни корисници</h3>
+              <a href="#users">Сите корисници →</a>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>КОРИСНИК</th>
+                    <th>УЛОГА</th>
+                    <th>СТАТУС</th>
+                    <th>АКЦИЈА</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="user-avatar">AN</div>
+                        Ана Николовска
+                      </div>
+                    </td>
+                    <td class="role">Student</td>
+                    <td><span class="status active-status">Активен</span></td>
+                    <td><a href="#users" class="action">Преглед</a></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="user-avatar">DM</div>
+                        Давид Митев
+                      </div>
+                    </td>
+                    <td class="role">Student</td>
+                    <td><span class="status active-status">Активен</span></td>
+                    <td><a href="#users" class="action">Преглед</a></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="user-avatar">ES</div>
+                        Елена Стојановска
+                      </div>
+                    </td>
+                    <td class="role">Student</td>
+                    <td>
+                      <span class="status pending-status">На чекање</span>
+                    </td>
+                    <td><a href="#users" class="action">Преглед</a></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="user-avatar">MP</div>
+                        Марко Петров
+                      </div>
+                    </td>
+                    <td class="role">Admin</td>
+                    <td><span class="status active-status">Активен</span></td>
+                    <td><a href="#users" class="action">Преглед</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ACTIVITY -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Последни активности</h3>
+              <a href="#activity">Историја →</a>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">👤</div>
+              <div class="activity-text">
+                <strong>Нов корисник</strong>
+                <p>Ана Николовска се регистрираше во системот.</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">📚</div>
+              <div class="activity-text">
+                <strong>Нов предмет</strong>
+                <p>Додаден е предметот Вештачка интелигенција.</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">✓</div>
+              <div class="activity-text">
+                <strong>Завршена задача</strong>
+                <p>Корисник заврши задача од Web Programming.</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">✏️</div>
+              <div class="activity-text">
+                <strong>Изменет материјал</strong>
+                <p>Ажуриран е материјал за бази на податоци.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MANAGEMENT OPTIONS -->
+        <section class="management">
+          <div class="management-card" id="users">
+            <div class="icon">👥</div>
+            <h3>Управување со корисници</h3>
+            <p>
+              Преглед, уредување и управување со корисничките профили и нивните
+              улоги во системот.
+            </p>
+            <a href="#users">Прегледај корисници →</a>
+          </div>
+
+          <div class="management-card">
+            <div class="icon">📚</div>
+            <h3>Управување со предмети</h3>
+            <p>
+              Преглед и управување со предметите кои се внесени од
+              регистрираните корисници.
+            </p>
+            <a href="subjects.html">Прегледај предмети →</a>
+          </div>
+
+          <div class="management-card" id="activity">
+            <div class="icon">📊</div>
+            <h3>Системски извештаи</h3>
+            <p>
+              Следење на активноста, статистиката и напредокот на корисниците на
+              платформата.
+            </p>
+            <a href="statistics.html">Прегледај статистика →</a>
+          </div>
+        </section>
+
+        <footer>© 2026 StudyFlow. All rights reserved.</footer>
+      </main>
+    </div>
+  </body>
+</html>
