@@ -32,7 +32,7 @@ function Statistics() {
         setError("");
 
         const response = await api.get("/statistics");
-        setStatistics(response.data);
+        setStatistics(response.data.statistics);
       } catch (err) {
         setError(
           err.response?.data?.message || "Не може да се вчита статистиката.",
