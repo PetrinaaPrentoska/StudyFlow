@@ -61,7 +61,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Authentication routes
 app.use("/api/auth", Routes);
-app.use("/api/subjects", Routes);
+app.use("/api/subjects", subjectRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/materials", materialRoutes);
 app.use("/api/search", searchRoutes);
