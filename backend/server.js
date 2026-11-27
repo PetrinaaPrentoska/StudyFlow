@@ -18,11 +18,14 @@ const swaggerSpec = require("./src/config/swagger");
 const errorHandler = require("./src/middleware/ErrorHandler");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+
 dotenv.config();
 
 const app = express();
+
 // Достапност на статичките HTML, CSS и JavaScript датотеки
 app.use(express.static(path.join(__dirname, "..", "part1")));
+
 // Основни безбедносни поставки
 app.use(helmet());
 
@@ -43,13 +46,19 @@ app.use("/api/auth", authLimiter);
 // CORS конфигурација
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:5000"],
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5000",
+      "https://studyflow-frontend-1hwu.onrender.com",
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
 // Authentication routes
 app.use("/api/auth", Routes);
 app.use("/api/subjects", Routes);
@@ -60,9 +69,12 @@ app.use("/api/comments", commentRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/statistics", statisticsRoutes);
 app.use("/api/books", booksRoutes);
+
 // Centralized Error Handler
 app.use(errorHandler);
+
 app.use("/db", databaseRoutes);
+
 // Swagger API Documentation
 app.use(
   "/api/docs",
@@ -74,17 +86,21 @@ app.use(
     customSiteTitle: "StudyFlow API Documentation",
   }),
 );
+
 // Обработка на непостоечки рути
 app.use((req, res, next) => {
   const error = new Error(`Рутата ${req.originalUrl} не постои.`);
   res.status(404);
   next(error);
 });
+
 app.use(errorHandler);
+
 // Swagger JSON документација
 app.get("/api/swagger.json", (req, res) => {
   res.json(swaggerSpec);
 });
+
 // Test API route
 app.get("/api", (req, res) => {
   res.status(200).json({
